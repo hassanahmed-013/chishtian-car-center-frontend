@@ -1,0 +1,275 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+/* Animations */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.6s ease-out;
+}
+
+/* Custom utilities */
+@layer utilities {
+  .text-shadow {
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+  }
+  
+  .glass-effect {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+}
+
+/* Loading spinner */
+.spinner {
+  border: 3px solid #f3f3f3;
+  border-top: 3px solid #3b82f6;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Transitions */
+.transition-all {
+  transition: all 0.3s ease;
+}
+
+/* Focus styles */
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+}
+
+/* Image loading */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+
+:root.dark {
+  --bg-primary: #0d1117;
+  --bg-card: #161b22;
+  --bg-sidebar: #0d1117;
+  --sidebar-text: #8b949e;
+  --sidebar-text-active: #ffffff;
+  --sidebar-active-bg: #1e3a5f;
+  --sidebar-hover-bg: #161b22;
+  --sidebar-border: #30363d;
+  --sidebar-section-label: #484f58;
+  --border-color: #30363d;
+  --text-primary: #ffffff;
+  --text-secondary: #8b949e;
+  --input-bg: #1c2128;
+  --input-border: #30363d;
+  --input-border-focus: #3b82f6;
+  --input-placeholder: #484f58;
+}
+
+:root.light {
+  --bg-primary: #f6f8fa;
+  --bg-card: #ffffff;
+  --bg-sidebar: #ffffff;
+  --sidebar-text: #57606a;
+  --sidebar-text-active: #ffffff;
+  --sidebar-active-bg: #1e40af;
+  --sidebar-hover-bg: #f0f4ff;
+  --sidebar-border: #d0d7de;
+  --sidebar-section-label: #57606a;
+  --border-color: #d0d7de;
+  --text-primary: #1a1a2e;
+  --text-secondary: #57606a;
+  --input-bg: #f6f8fa;
+  --input-border: #d0d7de;
+  --input-border-focus: #3b82f6;
+  --input-placeholder: #8b949e;
+}
+
+.theme-toggle {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.theme-toggle:hover {
+  border-color: #3b82f6;
+  box-shadow: 0 0 8px rgba(59,130,246,0.4);
+}
+
+/* Global input fix */
+input:not([type='checkbox']):not([type='radio']), textarea, select {
+  background: var(--input-bg) !important;
+  border: 1px solid var(--input-border) !important;
+  color: var(--text-primary) !important;
+  outline: none;
+  transition: border-color 0.2s ease;
+  pointer-events: auto !important;
+  cursor: text !important;
+}
+
+input:focus, textarea:focus, select:focus {
+  border-color: var(--input-border-focus) !important;
+  box-shadow: 0 0 0 3px rgba(59,130,246,0.15) !important;
+}
+
+input::placeholder, textarea::placeholder {
+  color: var(--input-placeholder) !important;
+}
+
+/* Modal Fixes */
+.modal-overlay {
+  pointer-events: auto !important;
+  z-index: 1000;
+}
+.modal-content {
+  pointer-events: auto !important;
+  z-index: 1001;
+}
+.modal-backdrop {
+  pointer-events: none;
+}
+
+/* User side global text fixes */
+:root.dark .user-layout h1, :root.dark .user-layout h2, :root.dark .user-layout h3 {
+  color: #ffffff !important;
+}
+:root.dark .user-layout p, :root.dark .user-layout span {
+  color: #cbd5e1 !important;
+}
+:root.dark .user-layout .card-title {
+  color: #ffffff !important;
+}
+
+/* Make cards slightly lighter than bg */
+:root.dark .user-layout .card {
+  background: #1a2332 !important;
+  border: 1px solid #2d3748 !important;
+}
+
+/* Navbar gradient fix */
+:root.dark .user-navbar {
+  background: linear-gradient(135deg, #0f2444 0%, #1a1a3e 100%) !important;
+  border-bottom: 1px solid #2d3748;
+}
+
+/* 
+  ==============================================
+  Responsive Breakpoints & Utility Classes 
+  ==============================================
+*/
+
+/* Mobile */
+@media (max-width: 480px) {
+  /* You can add highly specific mobile overrides here if Tailwind's isn't enough */
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+  .modal-content {
+    width: 100% !important;
+    height: 100vh !important;
+    max-width: 100% !important;
+    max-height: 100vh !important;
+    border-radius: 0 !important;
+    margin: 0 !important;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    overflow-y: auto;
+  }
+}
+
+/* Small desktop */
+@media (max-width: 1024px) {
+}
+
+/* Global utility classes for tables */
+.table-responsive-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Review Section Fixes */
+.review-section h2, .review-title {
+  color: #ffffff !important;
+  font-size: 22px;
+  font-weight: 700;
+}
+.review-section h3, .write-review-title {
+  color: #ffffff !important;
+  font-size: 18px;
+  font-weight: 600;
+}
+.review-section label {
+  color: #cbd5e1 !important;
+}
+.review-section textarea {
+  background: #1c2128 !important;
+  color: #ffffff !important;
+  border: 1px solid #30363d !important;
+}
+.no-reviews-text {
+  color: #8b949e !important;
+}

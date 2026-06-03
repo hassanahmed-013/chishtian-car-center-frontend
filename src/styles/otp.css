@@ -1,0 +1,161 @@
+/* OTP verification screen */
+.otp-screen {
+  width: 100%;
+  text-align: center;
+}
+
+.otp-screen-icon {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 20px;
+  border-radius: 16px;
+  background: rgba(56, 139, 253, 0.15);
+  border: 1px solid rgba(56, 139, 253, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #58a6ff;
+}
+
+.otp-screen-icon--warning {
+  background: rgba(248, 81, 73, 0.12);
+  border-color: rgba(248, 81, 73, 0.35);
+  color: #f85149;
+}
+
+.otp-screen-title {
+  color: #ffffff;
+  font-size: 1.5rem;
+  font-weight: 800;
+  margin: 0 0 10px;
+}
+
+.otp-screen-desc {
+  color: #8b949e;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  margin-bottom: 24px;
+}
+
+.otp-screen-desc strong {
+  color: #c9d1d9;
+}
+
+.otp-error-box {
+  text-align: left;
+  margin-bottom: 20px;
+}
+
+.otp-input-group {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.otp-input-group--error .otp-digit-input {
+  border-color: #f85149;
+  box-shadow: 0 0 0 3px rgba(248, 81, 73, 0.15);
+}
+
+.otp-digit-input {
+  width: 48px;
+  height: 56px;
+  text-align: center;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #ffffff;
+  background: #161b22;
+  border: 1.5px solid #30363d;
+  border-radius: 12px;
+  outline: none;
+  transition: all 0.2s ease;
+  caret-color: #388bfd;
+}
+
+.otp-digit-input:focus {
+  border-color: #388bfd;
+  background: #1c2128;
+  box-shadow: 0 0 0 3px rgba(56, 139, 253, 0.2);
+  transform: translateY(-2px);
+}
+
+.otp-digit-input:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.otp-timer {
+  color: #8b949e;
+  font-size: 0.875rem;
+  margin-bottom: 20px;
+}
+
+.otp-timer strong {
+  color: #58a6ff;
+  font-variant-numeric: tabular-nums;
+}
+
+.otp-timer--urgent strong {
+  color: #f85149;
+}
+
+.otp-resend-row {
+  margin-top: 20px;
+  font-size: 0.875rem;
+  color: #8b949e;
+}
+
+.otp-resend-btn {
+  background: none;
+  border: none;
+  color: #58a6ff;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+  font-size: inherit;
+  transition: color 0.2s ease;
+}
+
+.otp-resend-btn:hover:not(:disabled) {
+  color: #79c0ff;
+  text-decoration: underline;
+}
+
+.otp-resend-btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.otp-resend-disabled {
+  color: #484f58;
+}
+
+.otp-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 24px;
+  background: none;
+  border: none;
+  color: #8b949e;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.otp-back-btn:hover {
+  color: #c9d1d9;
+}
+
+@media (max-width: 480px) {
+  .otp-input-group {
+    gap: 6px;
+  }
+
+  .otp-digit-input {
+    width: 42px;
+    height: 50px;
+    font-size: 1.2rem;
+  }
+}
