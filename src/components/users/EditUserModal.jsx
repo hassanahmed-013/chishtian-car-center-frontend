@@ -2,10 +2,7 @@ import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Save } from 'lucide-react';
 import toast from 'react-hot-toast';
-import axios from 'axios';
-
-const API_URL = '/api/users';
-const authConfig = () => ({ headers: { Authorization: `Bearer ${localStorage.getItem('token')}` } });
+import api from '../../services/api';
 
 export default function EditUserModal({ user, isOpen, onClose, onUpdate }) {
   const [formData, setFormData] = useState({
@@ -45,11 +42,11 @@ export default function EditUserModal({ user, isOpen, onClose, onUpdate }) {
       // but ideally we'd just update everything. We'll execute the requested specific routes.
       
       if (formData.role !== user.role) {
-        await axios.put(`${API_URL}/${user._id}/role`, { role: formData.role }, authConfig());
+        await api.put(`/users/${user._id}/role`, { role: formData.role });
       }
       
       if (formData.status !== user.status) {
-        await axios.put(`${API_URL}/${user._id}/status`, { status: formData.status }, authConfig());
+        await api.put(`/users/${user._id}/status`, { status: formData.status });
       }
       
       toast.success('User updated successfully');

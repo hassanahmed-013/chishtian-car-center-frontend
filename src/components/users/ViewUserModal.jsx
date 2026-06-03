@@ -1,11 +1,8 @@
 import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Mail, Phone, MapPin, Calendar, ShoppingCart, DollarSign, MessageSquare, ShieldCheck, ShieldAlert } from 'lucide-react';
-import axios from 'axios';
+import api from '../../services/api';
 import toast from 'react-hot-toast';
-
-const API_URL = '/api/users';
-const authConfig = () => ({ headers: { Authorization: `Bearer ${localStorage.getItem('token')}` } });
 
 export default function ViewUserModal({ user, isOpen, onClose, onToggleStatus }) {
   const [activity, setActivity] = useState(null);
@@ -14,7 +11,7 @@ export default function ViewUserModal({ user, isOpen, onClose, onToggleStatus })
   useEffect(() => {
     if (isOpen && user) {
       setLoading(true);
-      axios.get(`${API_URL}/${user._id}/activity`, authConfig())
+      api.get(`/users/${user._id}/activity`)
         .then(res => setActivity(res.data))
         .catch(() => toast.error('Failed to load activity'))
         .finally(() => setLoading(false));

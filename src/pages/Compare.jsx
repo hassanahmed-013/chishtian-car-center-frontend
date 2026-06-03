@@ -12,7 +12,7 @@ import { jsPDF } from 'jspdf';
 import autoTable from 'jspdf-autotable';
 import WinnerCard from '../components/user/WinnerCard';
 import ScoreBar from '../components/user/ScoreBar';
-import axios from 'axios';
+import { cartAPI } from '../services/api';
 
 // ── Spec rows definition ──────────────────────────────────────────────────────
 const SPEC_ROWS = [
@@ -276,7 +276,7 @@ const Compare = () => {
 
   const handleAddToCart = async (carId) => {
     try {
-      await axios.post('/api/cart', { carId }, { withCredentials: true });
+      await cartAPI.add({ carId });
       toast.success('Added to cart!');
     } catch (err) {
       toast.error('Failed to add to cart or already in cart.');

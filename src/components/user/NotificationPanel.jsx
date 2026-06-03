@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import axios from 'axios';
+import api from '../../services/api';
 import { useNavigate } from 'react-router-dom';
 
 const NotificationPanel = () => {
@@ -12,9 +12,7 @@ const NotificationPanel = () => {
   const fetchNotifications = async () => {
     try {
       setLoading(true);
-      const res = await axios.get('/api/notifications', {
-        withCredentials: true
-      });
+      const res = await api.get('/notifications');
       if (res.data.success) {
         setNotifications(res.data.notifications);
         setUnreadCount(res.data.unreadCount);
@@ -35,7 +33,7 @@ const NotificationPanel = () => {
 
   const handleMarkAllRead = async () => {
     try {
-      await axios.put('/api/notifications/read-all', {}, { withCredentials: true });
+      await api.put('/notifications/read-all', {});
       setUnreadCount(0);
       setNotifications(prev => prev.map(n => ({ ...n, isRead: true })));
     } catch (err) {
@@ -47,9 +45,7 @@ const NotificationPanel = () => {
     // Mark as read
     if (!notification.isRead) {
       try {
-        await axios.put(`/api/notifications/${notification._id}/read`, {},
-          { withCredentials: true }
-        );
+        await api.put(`/notifications/${notification._id}/read`, {});
         setUnreadCount(prev => Math.max(0, prev - 1));
         setNotifications(prev =>
           prev.map(n =>
