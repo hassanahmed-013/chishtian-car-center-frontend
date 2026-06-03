@@ -13,7 +13,7 @@ const Testimonials = () => {
   useEffect(() => {
     const fetchReviews = async () => {
       try {
-        const res = await axios.get('http://localhost:5000/api/reviews/featured?limit=9', {
+        const res = await axios.get(`${import.meta.env.VITE_API_URL || 'http://localhost:5000/api'}/reviews/featured?limit=9`, {
           withCredentials: true
         });
         setReviews(res.data.reviews || []);

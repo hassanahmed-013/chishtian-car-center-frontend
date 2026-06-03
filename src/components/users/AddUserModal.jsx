@@ -21,7 +21,7 @@ export default function AddUserModal({ isOpen, onClose, onAdd }) {
     setLoading(true);
     try {
       // Create user using the secure admin endpoint which accepts any role
-      const res = await axios.post('http://localhost:5000/api/users', formData, {
+      const res = await axios.post(`${import.meta.env.VITE_API_URL || 'http://localhost:5000/api'}/users`, formData, {
         headers: { Authorization: `Bearer ${localStorage.getItem('token')}` },
         withCredentials: true
       });
